@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mouna Hleli – Portfolio</title>
-<meta name="claude:search" content="Portfolio animé d'une étudiante en E-business à Tunis, spécialisée en marketing digital. Photo, parcours en frise, projets académiques (chatbot, gestion d'atelier en C), compétences, langues, centres d'intérêt et contact. Style créatif avec autocollants, bandeau défilant et animations au défilement.">
+<meta name="claude:search" content="Portfolio animé d'une étudiante en E-business à Tunis, spécialisée en marketing digital. Photo, parcours en frise, projets académiques (chatbot, gestion d'atelier en C, idée d'application KASHFA, pièce de théâtre avec affiche), certifications (Pix, MTA en cours), compétences, langues, centres d'intérêt et contact. Style créatif avec autocollants, bandeau défilant et animations au défilement.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap">
 <style>
 :root{--bg:#f4f0ff;--ink:#22183b;--card:#fff;--pink:#ff5fa2;--lemon:#f3ff6b;--lilac:#c9b6ff;--muted:#5d5278;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -79,11 +79,57 @@ h2{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:1.5rem}
 .contact h2{margin-bottom:1rem}.contact a,.contact span{display:block;font-size:1.25rem;margin:.3rem 0}
 footer{text-align:center;color:var(--muted);padding-bottom:2rem;font-size:.9rem}
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+/* projets animés */
+.post{position:relative;overflow:hidden}
+.post::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s}
+.post:hover::after{transform:translateX(130%)}
+.js .rv.in.post:hover{transform:translateY(-6px) rotate(-.8deg)}
+.js .post.rv.in{transition:opacity .7s,transform .25s}
+.post .av{font-size:1.1rem}
+.post:hover .av{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-7px) rotate(-14deg)}60%{transform:translateY(0) rotate(8deg)}}
+.tags span{transition:transform .25s,background .25s}
+.tags span:hover{transform:translateY(-3px) scale(1.08);background:var(--pink)}
+.js .rv.in .tags span{animation:tagin .5s backwards cubic-bezier(.3,1.6,.5,1)}
+.js .rv.in .tags span:nth-child(2){animation-delay:.15s}.js .rv.in .tags span:nth-child(3){animation-delay:.3s}.js .rv.in .tags span:nth-child(4){animation-delay:.45s}
+@keyframes tagin{from{opacity:0;transform:scale(.5)}}
+.post.idea{border-style:solid}
+.post.idea h3{font-size:2rem;background:linear-gradient(90deg,#22183b,#e6335f,#7b4dff,#22183b);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+@keyframes flow{to{background-position:100% 0}}
+.sp{position:absolute;color:#e6335f;pointer-events:none;animation:tw 2.4s ease-in-out infinite}
+.s1{top:.8rem;right:1rem;font-size:1.3rem}.s2{bottom:1rem;right:1.6rem;font-size:1rem;animation-delay:.8s}.s3{top:46%;right:.6rem;font-size:.8rem;animation-delay:1.5s}
+@keyframes tw{50%{transform:scale(1.5) rotate(25deg);opacity:.45}}
+.post.wide{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;gap:1.4rem;align-items:center}
+@media(max-width:640px){.post.wide{grid-template-columns:1fr}.poster{max-width:260px;width:100%;margin:0 auto}}
+.poster{position:relative;margin:0;aspect-ratio:3/4;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--lilac),var(--pink));animation:glow 3s ease-in-out infinite}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.post:hover .poster img{transform:scale(1.08)}
+.poster .ph{display:none}
+.poster.empty img{display:none}
+.poster.empty .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;color:#22183b;line-height:1.4}
+.poster::before,.poster::after{content:"";position:absolute;top:0;bottom:0;width:50%;z-index:2;background:repeating-linear-gradient(90deg,#b3123f 0 14px,#d81b55 14px 28px);transition:transform 1.4s .5s cubic-bezier(.7,0,.3,1)}
+.poster::before{left:0}.poster::after{right:0}
+.in .poster::before{transform:translateX(-101%)}.in .poster::after{transform:translateX(101%)}
+html:not(.js) .poster::before,html:not(.js) .poster::after{display:none}
+@keyframes glow{50%{box-shadow:0 0 24px var(--pink)}}
+.certs{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cert{display:flex;gap:1rem;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:1.2rem;box-shadow:6px 6px 0 var(--ink)}
+.cert h3{font-size:1.4rem}.cert p{margin:.2rem 0 .6rem;color:var(--muted)}.cert>div{flex:1}
+.seal{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--lemon);color:#22183b;border:2px solid #22183b;display:grid;place-items:center;font-size:1.5rem;font-weight:800;animation:pop 2.6s ease-in-out infinite}
+.seal.wip{background:var(--lilac)}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-8deg)}}
+.badge{display:inline-flex;align-items:center;gap:.4rem;border:2px solid #22183b;border-radius:999px;padding:.1rem .8rem;font-size:.9rem;font-weight:500;color:#22183b;background:var(--lemon)}
+.badge.wip{background:#ffc2dc}
+.badge i{width:.6rem;height:.6rem;border-radius:50%;background:#e6335f;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.4}}
+.bar{height:8px;border-radius:99px;background:rgba(127,110,170,.3);overflow:hidden;margin-top:.7rem}
+.bar b{display:block;width:40%;height:100%;background:var(--pink);border-radius:99px;animation:run 1.8s ease-in-out infinite alternate}
+@keyframes run{from{margin-left:0}to{margin-left:60%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><b>MH</b><a href="#apropos">À propos</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div></nav>
+<nav class="top"><div class="wrap"><b>MH</b><a href="#apropos">À propos</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div></nav>
 <div class="wrap">
 <header class="hero">
 <div>
@@ -103,7 +149,7 @@ footer{text-align:center;color:var(--muted);padding-bottom:2rem;font-size:.9rem}
 <section id="apropos">
 <h2 class="rv">À propos</h2>
 <div class="stats rv">
-<div class="stat"><b data-n="3">3</b>langues</div><div class="stat"><b data-n="2">2</b>projets académiques</div><div class="stat"><b data-n="6">6</b>centres d'intérêt</div><div class="stat"><b data-n="2">2</b>ans d'études en E-business</div>
+<div class="stat"><b data-n="3">3</b>langues</div><div class="stat"><b data-n="4">4</b>projets</div><div class="stat"><b data-n="6">6</b>centres d'intérêt</div><div class="stat"><b data-n="2">2</b>ans d'études en E-business</div><div class="stat"><b data-n="2">2</b>certifications (1 en cours)</div>
 </div>
 <div class="about rv">
 <div>
@@ -128,9 +174,10 @@ footer{text-align:center;color:var(--muted);padding-bottom:2rem;font-size:.9rem}
 <section id="projets">
 <h2 class="rv">Projets</h2>
 <div class="feed">
-<article class="post rv"><div class="who"><span class="av">M</span>Projet académique</div><h3>Chatbot pour agence de voyage</h3><p>Conception d'un chatbot pour améliorer la communication avec les clients et faciliter l'accès aux informations.</p><div class="tags"><span>Chatbot</span><span>Relation client</span><span>Voyage</span></div></article>
-<article class="post rv"><div class="who"><span class="av">M</span>Projet académique</div><h3>Gestion des ateliers</h3><p>Projet en langage C pour gérer les tâches, les opérateurs et l'organisation d'un atelier.</p><div class="tags"><span>Langage C</span><span>Organisation</span><span>Gestion</span></div></article>
-<article class="post idea rv"><div class="who"><span class="av">+</span>Idée de projet IA</div><h3>Bientôt ici</h3><p>Mon idée d'application intelligente en marketing digital, décrite étape par étape. Le lien GitHub arrive.</p><div class="tags"><span>IA</span><span>Marketing digital</span></div></article>
+<article class="post rv"><div class="who"><span class="av">💬</span>Projet académique</div><h3>Chatbot pour agence de voyage</h3><p>Conception d'un chatbot pour améliorer la communication avec les clients et faciliter l'accès aux informations.</p><div class="tags"><span>Chatbot</span><span>Relation client</span><span>Voyage</span></div></article>
+<article class="post rv"><div class="who"><span class="av">⚙️</span>Projet académique</div><h3>Gestion des ateliers</h3><p>Projet en langage C pour gérer les tâches, les opérateurs et l'organisation d'un atelier.</p><div class="tags"><span>Langage C</span><span>Organisation</span><span>Gestion</span></div></article>
+<article class="post idea rv"><span class="sp s1">✦</span><span class="sp s2">✧</span><span class="sp s3">✦</span><div class="who"><span class="av">✦</span>Projet IA · idée d'application</div><h3>KASHFA</h3><p>Application intelligente de marketing personnalisé qui crée des aventures sur mesure en plusieurs étapes (food, culture, lieux cachés, missions) selon le profil, le budget et le temps. Approche multi-agents + RAG, avec contrôle des informations et validation humaine. Un prototype web illustre le concept.</p><div class="tags"><span>IA</span><span>Multi-agents</span><span>RAG</span><span>Marketing personnalisé</span></div></article>
+<article class="post wide rv"><figure class="poster"><img src="poster-theatre.jpg" alt="Affiche de la pièce de théâtre" onerror="this.parentNode.classList.add('empty')"><span class="ph">🎭<br>Affiche<br>à venir</span></figure><div><div class="who"><span class="av">🎭</span>Projet académique · PPP</div><h3>Pièce de théâtre</h3><p>Création d'une pièce de théâtre dans le cadre de la matière PPP, réalisée en équipe autour de six métiers du digital. Nous avons aussi conçu l'affiche de la pièce pour la présenter.</p><div class="tags"><span>Théâtre</span><span>Travail en équipe</span><span>Métiers du digital</span><span>Affiche</span></div></div></article>
 </div>
 </section>
 
@@ -141,6 +188,14 @@ footer{text-align:center;color:var(--muted);padding-bottom:2rem;font-size:.9rem}
 <div><h3>Programmation et web</h3><div class="chips"><span>C</span><span>Java</span><span>HTML</span><span>CSS</span></div></div>
 <div><h3>Marketing digital</h3><div class="chips"><span>Création de contenu</span><span>Gestion des réseaux sociaux</span></div></div>
 <div><h3>Personnelles</h3><div class="chips p"><span>Créativité</span><span>Communication</span><span>Travail en équipe</span><span>Organisation</span><span>Gestion du temps</span></div></div>
+</div>
+</section>
+
+<section id="certifications">
+<h2 class="rv">Certifications</h2>
+<div class="certs">
+<article class="cert rv"><span class="seal">✓</span><div><h3>Certification Pix</h3><p>Compétences numériques.</p><span class="badge">Obtenue</span></div></article>
+<article class="cert rv"><span class="seal wip">⏳</span><div><h3>Certification MTA</h3><p>Préparation en cours.</p><span class="badge wip"><i></i>En cours</span><div class="bar"><b></b></div></div></article>
 </div>
 </section>
 
